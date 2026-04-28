@@ -1,0 +1,70 @@
+[package]
+name = "cyrius-super-plumber-twins"
+version = "${file:VERSION}"
+description = "Super Plumber Twins — 2.5D human-proportioned platformer with ragdoll physics. Homage to Super Mario Bros (Nintendo, 1985)."
+license = "GPL-3.0-only"
+repository = "https://github.com/MacCracken/cyrius-super-plumber-twins"
+language = "cyrius"
+cyrius = "5.6.26"
+
+# cyrius-super-plumber-twins ("SPT") is a 2.5D platformer reimplementation
+# from observation in Cyrius. Homage to Super Mario Bros (Nintendo,
+# 1985) — the seminal side-scrolling platformer. Same retro-game-port
+# lineage as cyrius-doom, cyrius-nba-jam, cyrius-braid, cyrius-bb,
+# cyrius-stellar-swarm, cyrius-sunset-drive, encom-hits. Rounds out
+# the Cyrius game library with the platformer genre.
+#
+# Creative direction (per ADRs 0001 + 0002 + 0003 + 0004):
+#   - 2.5D visual treatment consistent with the Cyrius game-library
+#     house style (parallax depth, NOT full 3D, NOT pixel-perfect 8-bit)
+#   - Human-proportioned characters, NOT mascot-cartoon. Plumber
+#     signifiers (overalls, work boots, tool belts) without Mario
+#     likeness. Palette explicitly non-red-and-green.
+#   - Twin protagonists (boy + girl) — peer plumbers, treated
+#     identically in gameplay and by every other character. The only
+#     gender-inversion in the narrative is the love-interest-flip.
+#   - The Boy (love-interest, jester/scribe dual-role) replaces the
+#     Mario-archetype princess-rescuee, inverting SMB's single most
+#     iconic narrative trope. Per ADR 0004.
+#   - Ragdoll limb physics as M2 differentiator (not M1). Basic
+#     platformer lands first; ragdoll tunes for feel post-demo.
+#   - Nintendo-IP distinctiveness bar is STRICTER than other retro
+#     ports — all character design, music, level geometry original.
+#
+# Dep chain:
+#   mabda       — GPU rendering (2.5D parallax + sprite composition)
+#   kiran       — game engine (ECS, scene hierarchy, input)
+#   impetus     — physics (rigid-body + joint constraints for ragdoll;
+#                 this project surfaces port-feedback for impetus's
+#                 articulated-body support)
+#   shravan     — audio (SFX + music synthesis, all original)
+#   hisab       — vector / transform math
+#   sankoch     — save-file / progress compression
+#   sigil       — save-file integrity hash
+
+[build]
+entry = "src/main.cyr"
+output = "build/cyrius-super-plumber-twins"
+
+[deps]
+stdlib = [
+    "syscalls",
+    "alloc",
+    "fmt",
+    "io",
+    "fs",
+    "str",
+    "string",
+    "vec",
+    "args",
+    "hashmap",
+    "process",
+    "thread",
+    "fnptr",
+    "chrono",
+    "tagged",
+    "assert",
+    "mabda",
+    "sankoch",
+    "sigil",
+]

@@ -1,0 +1,11 @@
+# cyrius-super-plumber-bros — main entry point
+# Stdlib auto-included via cyrius.toml
+
+fn main() {
+    alloc_init();
+    println("hello from cyrius-super-plumber-bros");
+    return 0;
+}
+
+var r = main();
+syscall(SYS_EXIT, r);
