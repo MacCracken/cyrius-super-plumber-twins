@@ -26,6 +26,8 @@ Ship a 2.5D platformer in Cyrius that proves the game stack carries the genre cr
 - [ADR 0002](docs/adr/0002-original-characters-original-assets.md) — full character roster (The Royals + The Boy + Cousin Job + Mouser + Facility Sub-Managers); Royal/midnight Blue + Purple palette; The Boy's forest-green scribe + motley jester attire; original music / level geometry
 - [ADR 0003](docs/adr/0003-ragdoll-physics-as-m2-differentiator.md) — ragdoll limb physics land in M2, not M1; basic platformer ships first
 - [ADR 0004](docs/adr/0004-twins-pivot.md) — pivot from Royals-as-brothers to Royals-as-boy+girl-twins + gender-flipped love-interest (The Boy); peer-protagonist discipline; Mario-rescuee-trope inversion
+- [ADR 0005](docs/adr/0005-the-royals-armenian-lusignian-heritage.md) — the twins' names (Levon "Leo" and Constantine "Constance" / "Conny" Lusignian) and their Armenian / Lusignian heritage
+- [ADR 0006](docs/adr/0006-lusignian-extended-family-network-world-design.md) — every character belongs to one extended Lusignian family; Mouser is the twins' uncle, the Sub-Managers are their first cousins
 
 ## Current State
 
@@ -40,7 +42,7 @@ Project was scaffolded with `cyrius init cyrius-super-plumber-bros` on 2026-04-2
 ```bash
 cyrius deps
 cyrius build src/main.cyr build/cyrius-super-plumber-twins
-cyrius test src/test.cyr
+cyrius test
 CYRIUS_DCE=1 cyrius build src/main.cyr build/cyrius-super-plumber-twins
 ```
 
@@ -60,7 +62,7 @@ CYRIUS_DCE=1 cyrius build src/main.cyr build/cyrius-super-plumber-twins
 ### Work Loop
 
 1. Pick the next item from `docs/development/roadmap.md`
-2. Implement against the Cyrius game stack (mabda / kiran / impetus / shravan)
+2. Implement against the Cyrius game stack (mabda / kiran / impetus / shravan). [`state.md`](docs/development/state.md) says which of them can be used today
 3. `cyrius build` → `cyrius test` → run the built binary
 4. Playtest — platformer feel is playtest-gated, not unit-test-gated
 5. Update `CHANGELOG.md` and `docs/development/state.md` if milestone boundary crossed
@@ -83,7 +85,7 @@ CYRIUS_DCE=1 cyrius build src/main.cyr build/cyrius-super-plumber-twins
 
 ## Rules (Hard Constraints)
 
-- **Read the genesis repo's CLAUDE.md first** — [agnosticos/CLAUDE.md](https://github.com/MacCracken/agnosticos/blob/main/CLAUDE.md)
+- **Read the genesis repo's CLAUDE.md first** — `CLAUDE.md` in a local checkout of agnosticos; it is not on GitHub
 - **Do not commit or push** — the user handles all git operations
 - **NEVER use `gh` CLI** — use `curl` to the GitHub API if needed
 - Do not reference Mario / Luigi / Wario / Peach / Bowser by name in any code / comment / asset
@@ -96,7 +98,7 @@ CYRIUS_DCE=1 cyrius build src/main.cyr build/cyrius-super-plumber-twins
 
 ## Docs
 
-- [`docs/adr/`](docs/adr/) — ADRs. 0001 (homage-from-observation) + 0002 (original characters and assets) + 0003 (ragdoll as M2) + 0004 (twins + male-rescuee pivot).
+- [`docs/adr/`](docs/adr/) — ADRs. 0001 (homage-from-observation) + 0002 (original characters and assets) + 0003 (ragdoll as M2) + 0004 (twins + male-rescuee pivot) + 0005 (names and heritage) + 0006 (extended-family world).
 - [`docs/architecture/`](docs/architecture/) — non-obvious invariants
 - [`docs/design/`](docs/design/) — character design, palette, level-setting references
 - [`docs/development/roadmap.md`](docs/development/roadmap.md) — milestone sequence

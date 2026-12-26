@@ -1,0 +1,26 @@
+# cyrius-super-plumber-twins fuzz harness
+# Stdlib auto-included via cyrius.cyml
+#
+# A stub: the scaffold reads no outside data. The save file will be the first
+# input that needs fuzzing.
+
+# Fuzz target: takes the `len` bytes at `data`. Returns 0 when they are handled.
+fn fuzz_main(data, len): i64 {
+    if (len == 0) { return 0; }
+    return 0;
+}
+
+# Runs the target once on a fixed input.
+fn main(): i64 {
+    alloc_init();
+    if (fuzz_main("test", 4) != 0) { return 1; }
+    println("fuzz: ok");
+    return 0;
+}
+
+# Ends the process with main's result.
+fn _entry(): i64 {
+    return sys_exit_group(main());
+}
+
+_entry();

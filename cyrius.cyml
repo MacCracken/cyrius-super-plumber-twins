@@ -5,12 +5,12 @@ description = "Super Plumber Twins — 2.5D human-proportioned platformer with r
 license = "GPL-3.0-only"
 repository = "https://github.com/MacCracken/cyrius-super-plumber-twins"
 language = "cyrius"
-cyrius = "5.6.26"
+cyrius = "6.7.24"
 
 # cyrius-super-plumber-twins ("SPT") is a 2.5D platformer reimplementation
 # from observation in Cyrius. Homage to Super Mario Bros (Nintendo,
 # 1985) — the seminal side-scrolling platformer. Same retro-game-port
-# lineage as cyrius-doom, cyrius-nba-jam, cyrius-braid, cyrius-bb,
+# lineage as cyrius-doom, cyrius-nba-jam, cyrius-bb,
 # cyrius-stellar-swarm, cyrius-sunset-drive, encom-hits. Rounds out
 # the Cyrius game library with the platformer genre.
 #
@@ -31,9 +31,8 @@ cyrius = "5.6.26"
 #   - Nintendo-IP distinctiveness bar is STRICTER than other retro
 #     ports — all character design, music, level geometry original.
 #
-# Dep chain:
+# Libraries the design calls for. None is used yet:
 #   mabda       — GPU rendering (2.5D parallax + sprite composition)
-#   kiran       — game engine (ECS, scene hierarchy, input)
 #   impetus     — physics (rigid-body + joint constraints for ragdoll;
 #                 this project surfaces port-feedback for impetus's
 #                 articulated-body support)
@@ -41,30 +40,23 @@ cyrius = "5.6.26"
 #   hisab       — vector / transform math
 #   sankoch     — save-file / progress compression
 #   sigil       — save-file integrity hash
+#   kiran       — game engine (ECS, scene hierarchy, input); still a Rust
+#                 crate, so it has to be ported before the game can use it
+#
+# mabda, sankoch and sigil come with the Cyrius toolchain: add the name to
+# [deps] stdlib below. impetus, shravan and hisab are Cyrius libraries of
+# their own: declare each in a [deps.<name>] block (git, tag, modules).
 
 [build]
 entry = "src/main.cyr"
 output = "build/cyrius-super-plumber-twins"
 
+# What src/main.cyr calls: println (string), alloc_init (alloc) and
+# sys_exit_group (syscalls). `cyrius deps` copies these three and every file
+# they include into lib/, and records the checksums in cyrius.lock.
 [deps]
-stdlib = [
-    "syscalls",
-    "alloc",
-    "fmt",
-    "io",
-    "fs",
-    "str",
-    "string",
-    "vec",
-    "args",
-    "hashmap",
-    "process",
-    "thread",
-    "fnptr",
-    "chrono",
-    "tagged",
-    "assert",
-    "mabda",
-    "sankoch",
-    "sigil",
-]
+stdlib = ["string", "alloc", "syscalls"]
+
+# Only for `cyrius test`, `cyrius fuzz` and `cyrius bench`; never in the game.
+[test]
+stdlib = ["assert", "bench"]

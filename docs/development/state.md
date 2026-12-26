@@ -4,11 +4,12 @@
 
 ## Version
 
-**0.1.0** — scaffolded 2026-04-24 via `cyrius init cyrius-super-plumber-bros`. Module skeletons + ADR 0001 (homage-from-observation, Nintendo-stricter-distinctiveness) + ADR 0002 (character roster, original-assets-only) + ADR 0003 (ragdoll as M2 not M1) landed first. Same day: ADR 0004 (twins + male-rescuee pivot) accepted, repo renamed `cyrius-super-plumber-bros` → `cyrius-super-plumber-twins`.
+**0.1.0** — scaffolded 2026-04-24 via `cyrius init cyrius-super-plumber-bros`. No game code yet: the program prints one line. Never tagged or released. ADR 0001 (homage-from-observation, Nintendo-stricter-distinctiveness) + ADR 0002 (character roster, original-assets-only) + ADR 0003 (ragdoll as M2 not M1) landed first. Same day: ADR 0004 (twins + male-rescuee pivot) accepted, repo renamed `cyrius-super-plumber-bros` → `cyrius-super-plumber-twins`. ADR 0005 (the twins' names and heritage) and ADR 0006 (extended-family world) followed on 2026-04-25.
 
 ## Toolchain
 
-- **Cyrius pin**: `5.6.26`
+- **Cyrius pin**: `6.7.24`
+- **Build**: 41,672 bytes on x86_64 Linux; 8,720 bytes with `CYRIUS_DCE=1`, which the release workflow sets
 
 ## Studio banner
 
@@ -16,7 +17,7 @@
 
 ## Character roster (captured — post-pivot per ADR 0004)
 
-- **The Royals** — boy + girl plumber **twins**. Royal/midnight Blue + Purple palette (either twin gets either color — not gender-mapped). Castle staff. Peer protagonists, treated identically in gameplay and by all other characters. Specific names / designs TBD.
+- **The Royals** — boy + girl plumber **twins**. Royal/midnight Blue + Purple palette (either twin gets either color — not gender-mapped). Castle staff. Peer protagonists, treated identically in gameplay and by all other characters. Named Levon "Leo" and Constantine "Constance" / "Conny" Lusignian (ADR 0005); designs TBD.
 - **The Boy** — the girl-twin's crush. Jester/scribe dual-role. Two outfits: scribe attire (forest green, for everyday castle work) + jester attire (motley, for performances). Replaces The Girl from the pre-pivot framing; gender-flips the Mario princess-rescuee archetype per ADR 0004.
 - **Cousin Job** — rival. Family-betrayal register. Wario-esc visual inspiration. Three-layer name. Equal antagonism toward both twins (no gendered dimension).
 - **Mouser** — final boss / GC / Head of Facilities. Corporate-politics antagonist. Three-layer name (mouse-catcher + Mario 2 wink + Disney wink).
@@ -41,23 +42,38 @@ See [`roadmap.md`](roadmap.md). Immediate sequence:
 
 ## Source
 
-Scaffold only. Module skeleton planned; content deferred per "when time permits" posture (same as cyrius-braid, cyrius-bb, cyrius-stellar-swarm, cyrius-sunset-drive).
+Scaffold only: `src/main.cyr` prints one line. Content deferred per "when time permits" posture (same as cyrius-brynns-tale, cyrius-stellar-swarm, cyrius-sunset-drive).
 
 ## Tests
 
-- `tests/cyrius-super-plumber-twins.tcyr` — unit tests (not yet written)
+- `tests/cyrius-super-plumber-twins.tcyr` — 3 assertions, on the toolchain and the vendored stdlib. The game's own unit tests come with its code
+- `tests/cyrius-super-plumber-twins.fcyr`, `tests/cyrius-super-plumber-twins.bcyr` — fuzz and benchmark stubs
+- CI — `lib/` and lock check, format, lint, build and run, test, fuzz, bench
 - Playtest-gated milestones — feel proofing requires real playthroughs, not unit tests alone
 
 ## Dependencies
 
-Folded into Cyrius stdlib: syscalls / alloc / fmt / io / fs / str / string / vec / args / hashmap / process / thread / fnptr / chrono / tagged / assert / mabda / sankoch / sigil. kiran / impetus / shravan / hisab resolved via stdlib when the game's rendering / physics / audio / math paths are actually wired in at M1+.
+Declared in `cyrius.cyml`, all from the Cyrius stdlib; no git deps:
+
+- `[deps]`: string, alloc, syscalls
+- `[test]`: assert, bench
+
+`lib/` holds these five and the files they include (21 in all), locked in `cyrius.lock`.
+
+Planned, none in use yet:
+
+- mabda, sankoch, sigil — come with the Cyrius toolchain
+- impetus, shravan, hisab — Cyrius libraries with releases of their own. For M2's ragdoll: impetus 2.1.0 has revolute joints with limits and motors in its 2D profile; its 3D profile refuses them
+- kiran — still a Rust crate (1.1.0, 2026-12-23). It has to be ported before the game can use it
 
 ## Next
 
 1. Defer actual implementation until time permits. Scaffold state + creative direction is durable; next-session agent (or next-work-window) picks up from M1 with full character-roster + narrative + ADR context already captured.
-2. If priority shifts and M1 becomes active: start with `src/main.cyr` gutting (currently scaffolded as CLI binary; needs game-loop shape) + single-level render-and-input wiring against kiran + mabda.
+2. If priority shifts and M1 becomes active: start with `src/main.cyr` gutting (currently scaffolded as CLI binary; needs game-loop shape) + single-level render-and-input wiring against kiran + mabda (kiran once it is ported, see above).
 3. Knife-article / receipt piece outlines at v1.0 — not before. Project has its own reason to exist; it doesn't need to pre-commit to an article.
 
 ## Recent changes
 
+- 2026-12-26 — Cyrius 5.6.26 → 6.7.24; CI runs the tests, and the release workflow can start. Details in [`CHANGELOG.md`](../../CHANGELOG.md).
+- 2026-04-25 — ADR 0005 (the twins' names and heritage) and ADR 0006 (extended-family world) accepted.
 - 2026-04-24 — ADR 0004 accepted; repo renamed `cyrius-super-plumber-bros` → `cyrius-super-plumber-twins`. Roster pivoted: brothers → boy+girl twins; The Girl → The Boy (jester/scribe love-interest). Peer-protagonist discipline locked in: gender enters the narrative only as the Mario-rescuee-trope inversion. Cousin Job's antagonism equalized across both twins.

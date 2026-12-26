@@ -6,18 +6,19 @@
 
 Ship a 2.5D platformer in Cyrius that demonstrates the game stack's genre-coverage AND carries a distinct working-class-castle narrative shape. Deliberately scope-restrictive at M1 (basic platformer loop); ragdoll differentiator at M2; narrative antagonists (Cousin Job + Mouser + Sub-Managers) layered across M3–M4; polish at M5–M6.
 
-**When time permits.** Same posture as cyrius-braid and other late-line Cyrius game library titles — scaffold is durable; actual implementation picks up when there's attention to give.
+**When time permits.** Same posture as cyrius-brynns-tale and other late-line Cyrius game library titles — scaffold is durable; actual implementation picks up when there's attention to give.
 
 ## Milestones
 
-### M0 — Scaffold (v0.1.0) — ✅ shipped 2026-04-24
+### M0 — Scaffold (v0.1.0) — ✅ done 2026-04-24, not tagged
 
 - `cyrius init cyrius-super-plumber-bros` (subsequently renamed `cyrius-super-plumber-twins` per ADR 0004)
 - ADR 0001 (homage-from-observation; Nintendo-stricter-distinctiveness)
 - ADR 0002 (character roster; original-assets-only; palette; three-layer naming) — amended post-pivot per ADR 0004
 - ADR 0003 (ragdoll-as-M2-not-M1)
 - ADR 0004 (twins + male-rescuee pivot; repo rename)
-- Docs scaffolded per [first-party-documentation.md](https://github.com/MacCracken/agnosticos/blob/main/docs/development/applications/first-party-documentation.md)
+- ADR 0005 (the twins' names and heritage) and ADR 0006 (extended-family world), both added 2026-04-25
+- Docs scaffolded per agnosticos's `first-party-documentation.md` (in a local checkout; it is not on GitHub)
 
 ### M1 — Foundational loop (v0.2.0)
 
@@ -104,6 +105,6 @@ Ship a 2.5D platformer in Cyrius that demonstrates the game stack's genre-covera
 
 ## Why this scope
 
-Deliberately modest vs. cyrius-braid. No time-rewind buffer, no novel engineering bet. Ragdoll is the differentiator but it's genre-established (Trials HD / LittleBigPlanet did it first; we extend, not invent). Character-roster narrative is the main distinctive creative contribution — insider-castle-staff premise, boy+girl twin protagonists, male-rescuee love-interest (jester/scribe), corporate-politics final boss, trade-rival antagonist, three-layer named Mouser with Disney wink. The narrative is the reason to play SPT; the gameplay gets out of the way so it can land.
+Deliberately modest vs. cyrius-brynns-tale. No time-rewind buffer, no novel engineering bet. Ragdoll is the differentiator but it's genre-established (Trials HD / LittleBigPlanet did it first; we extend, not invent). Character-roster narrative is the main distinctive creative contribution — insider-castle-staff premise, boy+girl twin protagonists, male-rescuee love-interest (jester/scribe), corporate-politics final boss, trade-rival antagonist, three-layer named Mouser with Disney wink. The narrative is the reason to play SPT; the gameplay gets out of the way so it can land.
 
 See [ADR 0001](../adr/0001-homage-from-observation.md), [ADR 0002](../adr/0002-original-characters-original-assets.md), [ADR 0003](../adr/0003-ragdoll-physics-as-m2-differentiator.md), [ADR 0004](../adr/0004-twins-pivot.md) for the decisions this roadmap executes on.

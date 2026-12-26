@@ -21,7 +21,7 @@ Structurally impossible to confuse with Mario because the entire premise is diff
 
 ## Character roster
 
-- **The Royals** — the two plumber twins, boy and girl. Royal Blue and Purple (either twin gets either color; palette carries no gender-signal). Human-proportioned, not mascot-cartoon. Castle staff; their work is the game. Distinct personalities + body types so they read as individuals on their own merits. Peer protagonists — identical gameplay roles, identical treatment by all other characters. Specific names TBD.
+- **The Royals** — the two plumber twins, boy and girl. Royal Blue and Purple (either twin gets either color; palette carries no gender-signal). Human-proportioned, not mascot-cartoon. Castle staff; their work is the game. Distinct personalities + body types so they read as individuals on their own merits. Peer protagonists — identical gameplay roles, identical treatment by all other characters. Their names are Levon "Leo" and Constantine "Constance" / "Conny" Lusignian ([ADR 0005](docs/adr/0005-the-royals-armenian-lusignian-heritage.md)).
 
 - **The Boy** — supporting character; the girl-twin Royal's crush. **Jester/scribe dual-role** (historically accurate — medieval court staff commonly held combined duties, and the literate-entertainer pattern fits the castle setting). He has his own work on screen (scribing, performing) visible to the player. Not a prince, not waiting to be rescued, not a quest objective — a person with his own job whose smile one of The Royals wants to see. **He exists specifically to invert the Mario-princess-rescuee trope** (see ADR 0004). Character texture, not quest motivation; the castle plumbing emergencies motivate the game.
 
@@ -46,7 +46,7 @@ Rounds out the Cyrius game library with the platformer genre:
 | Title | Genre | Homage |
 |-------|-------|--------|
 | cyrius-doom | FPS | id Software (1993) |
-| cyrius-braid | puzzle-platformer | Blow (2008) |
+| cyrius-brynns-tale | story game with time-rewind | none: original (began as cyrius-braid, a homage to Blow, 2008) |
 | cyrius-bb | arcade | Atari / Bushnell (1976) |
 | cyrius-nba-jam | sports | Midway / Turmell (1993) |
 | cyrius-stellar-swarm | arcade fixed-shooter | Namco (1981) |
@@ -72,7 +72,7 @@ Rounds out the Cyrius game library with the platformer genre:
 
 ## Dependencies
 
-All first-party, all Cyrius-native (folded into stdlib):
+The plan. The scaffold uses none of these yet. All are first-party. `kiran` is still a Rust crate and has to be ported to Cyrius before the game can use it. The others are Cyrius libraries; `mabda`, `sankoch` and `sigil` come with the Cyrius toolchain.
 
 | Subsystem | Purpose |
 |-----------|---------|
@@ -86,19 +86,19 @@ All first-party, all Cyrius-native (folded into stdlib):
 
 No C. No FFI.
 
-**Port-feedback note**: ragdoll limb physics will likely surface impetus features that aren't yet shipped (joint constraint solvers, articulated-body support). That port-feedback is how Cyrius crates mature — expected and productive.
+**Port-feedback note**: impetus 2.1.0 has joint constraints, revolute joints with limits and motors among them (in its 2D profile). Ragdoll limb physics may still surface features that it doesn't have yet. That port-feedback is how Cyrius crates mature — expected and productive.
 
 ## Build
 
 ```sh
 cyrius deps
 cyrius build src/main.cyr build/cyrius-super-plumber-twins
-cyrius test src/test.cyr
+cyrius test
 ```
 
 ## Status
 
-**0.1.0 — scaffold.** Module skeletons + ADR 0001 (homage-from-observation, Nintendo-stricter-distinctiveness) + ADR 0002 (character roster: twins + The Boy + Cousin Job + Mouser + Facility Sub-Managers; Royal Blue + Purple palette; original-assets-only) + ADR 0003 (ragdoll as M2 not M1) + ADR 0004 (twins + male-rescuee pivot from the original bros framing). Actual implementation deferred to when time permits — same posture as cyrius-braid and other late-line games in the library.
+**0.1.0 — scaffold.** There is no game yet: the program prints one line. Nothing has been tagged or released; the [roadmap](docs/development/roadmap.md) has the milestones. Decided so far: ADR 0001 (homage-from-observation, Nintendo-stricter-distinctiveness) + ADR 0002 (character roster: twins + The Boy + Cousin Job + Mouser + Facility Sub-Managers; Royal Blue + Purple palette; original-assets-only) + ADR 0003 (ragdoll as M2 not M1) + ADR 0004 (twins + male-rescuee pivot from the original bros framing) + ADR 0005 (the twins' names and heritage) + ADR 0006 (the extended family as world design). Actual implementation deferred to when time permits — same posture as cyrius-brynns-tale and other late-line games in the library.
 
 ## License
 
@@ -106,4 +106,4 @@ GPL-3.0-only.
 
 ---
 
-*Part of [AGNOS](https://github.com/MacCracken/agnosticos). See also: [cyrius-doom](https://github.com/MacCracken/cyrius-doom), [cyrius-braid](https://github.com/MacCracken/cyrius-braid), [cyrius-bb](https://github.com/MacCracken/cyrius-bb), [cyrius-nba-jam](https://github.com/MacCracken/cyrius-nba-jam), [cyrius-stellar-swarm](https://github.com/MacCracken/cyrius-stellar-swarm), [cyrius-sunset-drive](https://github.com/MacCracken/cyrius-sunset-drive), [encom-hits](https://github.com/MacCracken/encom-hits).*
+*Part of [AGNOS](https://github.com/MacCracken/agnosticos). See also: [cyrius-doom](https://github.com/MacCracken/cyrius-doom), [cyrius-brynns-tale](https://github.com/MacCracken/cyrius-brynns-tale), [cyrius-bb](https://github.com/MacCracken/cyrius-bb), [cyrius-nba-jam](https://github.com/MacCracken/cyrius-nba-jam), [cyrius-stellar-swarm](https://github.com/MacCracken/cyrius-stellar-swarm), [cyrius-sunset-drive](https://github.com/MacCracken/cyrius-sunset-drive), [encom-hits](https://github.com/MacCracken/encom-hits).*

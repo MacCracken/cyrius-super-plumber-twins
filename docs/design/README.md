@@ -9,7 +9,7 @@
 - **Human-proportioned**, 2.5D painted / illustrated — NOT mascot-cartoon round-body-pill-shaped.
 - **Royal / midnight Blue and Purple** palette. Locked per ADR 0002. One twin in Royal/midnight Blue primary, one in Purple primary — **color-to-twin mapping is design-pass choice, NOT gender-mapped** (either twin gets either color). Secondary palette colors (accents, gear, tool belt, hair) complementary but distinctive per twin.
 - **Plumber signifiers**: overalls, work boots, tool belt, gloves, wrench / plunger / pipe-wrench as carried tools. Hats: flat cap / newsboy / page cap (not the iconic Mario rounded cap). No M / L monograms.
-- **Different body types + personalities**. Two twins should read as individuals on their own merits — siblings, not clones. Possible shape: one taller + thinner + more thoughtful; one shorter + stockier + more impulsive. Twin dynamic: shared childhood + shared trade + different perspectives. Names TBD (something earned, not default — user's call).
+- **Different body types + personalities**. Two twins should read as individuals on their own merits — siblings, not clones. Possible shape: one taller + thinner + more thoughtful; one shorter + stockier + more impulsive. Twin dynamic: shared childhood + shared trade + different perspectives. Names: Levon "Leo" and Constantine "Constance" / "Conny" Lusignian, per [ADR 0005](../adr/0005-the-royals-armenian-lusignian-heritage.md).
 - **Peer-protagonist discipline**: the twins are treated identically in gameplay and by all other characters. No gender-specific skills, stats, or animation work. Animation rigs should be shared where possible to reinforce the peer treatment.
 - **Expressive faces**. Enough personality to carry emotional beats. Not photorealistic; stylized-readable.
 
